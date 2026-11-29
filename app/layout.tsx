@@ -8,9 +8,10 @@ import { display, body, mono } from "./fonts";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { SmoothScroll } from "@/components/atlas/smooth-scroll";
+import { SITE_URL } from "@/lib/site";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://lupaa.vercel.app"),
+  metadataBase: new URL(SITE_URL),
   title: { default: "LUPA Saúde | Canetas para emagrecer: o que muda além do peso?", template: "%s | LUPA Saúde" },
   description: "Um atlas ilustrado das evidências sobre semaglutida e tirzepatida: benefícios, riscos, massa magra, saúde mental, UTI & causalidade e sessões interativas LUPA Live via QR Code.",
   keywords: ["LUPA Saúde", "Semaglutida", "Tirzepatida", "Massa Magra", "Atlas Clínico", "Lupa Live", "Cianotipia"],
@@ -18,7 +19,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "LUPA Saúde | Canetas para emagrecer: o que muda além do peso?",
     description: "Atlas ilustrado de evidências científicas sobre semaglutida e tirzepatida. Análise de massa magra, UTI, saúde mental e participação coletiva ao vivo.",
-    url: "https://lupaa.vercel.app",
+    url: SITE_URL,
     siteName: "LUPA Saúde",
     locale: "pt_BR",
     type: "website",

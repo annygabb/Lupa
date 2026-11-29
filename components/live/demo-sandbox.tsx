@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import QRCode from "qrcode";
 import { liveOptions, liveQuestion } from "@/lib/live/content";
+import { SITE_URL } from "@/lib/site";
 
 type SandboxPhase = "pre" | "reveal" | "post" | "closed";
 
@@ -50,7 +51,7 @@ export function LiveDemoSandbox() {
   const [qrSvg, setQrSvg] = useState<string>("");
 
   useEffect(() => {
-    const target = typeof window !== "undefined" ? `${window.location.origin}/live/demo` : "https://lupaa.vercel.app/live/demo";
+    const target = typeof window !== "undefined" ? `${window.location.origin}/live/demo` : `${SITE_URL}/live/demo`;
     QRCode.toString(target, { type: "svg", margin: 1, width: 160, color: { dark: "#071a33", light: "#ffffff" } })
       .then(setQrSvg)
       .catch(() => setQrSvg(""));

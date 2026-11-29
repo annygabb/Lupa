@@ -15,7 +15,7 @@ const PG_URL = process.env.LUPA_PG_TEST_URL;
 const PORT = 54444;
 const BASE = "http://127.0.0.1:" + PORT;
 const SERVICE = "sb_secret_fake_for_tests_only";
-const ORIGIN = "https://lupaa.vercel.app";
+const ORIGIN = "https://lupa-rosy.vercel.app";
 
 describe.skipIf(!PG_URL)("LUPA Live sobre Postgres real (stack simulado do Supabase)", () => {
   let server: ChildProcess;

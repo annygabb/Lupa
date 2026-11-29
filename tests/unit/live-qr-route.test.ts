@@ -8,7 +8,7 @@ vi.mock("@/lib/live/db", () => ({
 import { GET } from "@/app/api/live/[code]/qr/route";
 const code="CAFE2026BEEF";
 const ctx={params:Promise.resolve({code})};
-const req=(query="")=>new NextRequest("https://lupaa.vercel.app/api/live/"+code+"/qr"+query);
+const req=(query="")=>new NextRequest("https://lupa-rosy.vercel.app/api/live/"+code+"/qr"+query);
 describe("QR deve apontar para uma sessão existente e ativa", () => {
   beforeEach(() => {
     mockDb.enabled.mockReturnValue(true);

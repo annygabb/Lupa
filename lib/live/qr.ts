@@ -1,4 +1,5 @@
 import QRCode from "qrcode";
+import { SITE_URL } from "@/lib/site";
 
 export interface QrOptions {
   size?: number;
@@ -14,7 +15,7 @@ export function getCanonicalLiveUrl(code: string, origin?: string): string {
   const base =
     process.env.LUPA_APP_BASE_URL ||
     origin ||
-    (typeof window !== "undefined" ? window.location.origin : "https://lupaa.vercel.app");
+    (typeof window !== "undefined" ? window.location.origin : SITE_URL);
   return `${base.replace(/\/+$/, "")}/live/${code.toUpperCase()}`;
 }
 

@@ -3,6 +3,7 @@ import Link from "next/link";
 import {useState} from "react";
 import {evidenceLensClaims} from "@/features/interpretation/claims";
 import {interpretClaim} from "@/features/interpretation/interpret-claim";
+import {SITE_URL} from "@/lib/site";
 function download(content:string) {
  const blob=new Blob([content],{type:"text/markdown;charset=utf-8"});
  const url=URL.createObjectURL(blob); const a=document.createElement("a");a.href=url;a.download="dossie-lupa-educacional.md";a.click();URL.revokeObjectURL(url);
@@ -31,7 +32,7 @@ export function DossierExperience(){
    ...current.prohibitedExtrapolations.map(v=>"- "+v),
    "",
    "## Fontes e fichas de evidência",
-   ...current.evidence.map(e=>"- "+e.id+" — "+e.title+": "+e.url+" (ficha: https://lupaa.vercel.app"+e.passportHref+")"),
+   ...current.evidence.map(e=>"- "+e.id+" — "+e.title+": "+e.url+" (ficha: "+SITE_URL+e.passportHref+")"),
    "",
    "## Rastreabilidade",
    "- Motor: deterministic-curated",

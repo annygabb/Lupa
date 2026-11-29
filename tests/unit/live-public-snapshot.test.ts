@@ -18,7 +18,7 @@ import { GET } from "@/app/api/live/[code]/route";
 
 const code = "CAFE2026BEEF";
 const ctx = { params: Promise.resolve({ code }) };
-const request = new NextRequest("https://lupaa.vercel.app/api/live/" + code);
+const request = new NextRequest("https://lupa-rosy.vercel.app/api/live/" + code);
 const snapshot = (phase: string) => ({
   code, claimId: "massa-magra-nao-equivale-a-musculos",
   title: "Sessão educacional", question: "Pergunta inicial?",

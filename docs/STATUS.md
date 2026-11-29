@@ -3,9 +3,27 @@
 > Fonte de verdade atual. Tudo marcado como **verificado** tem comando e resultado registrados. Itens **pendentes**
 > não foram executados. Histórico anterior em `docs/historico/STATUS_2026-11-08.md`.
 
+## Observação do endereço público — 29/11/2026
+
+- O endereço informado para acesso é **https://lupa-rosy.vercel.app/**; a página inicial respondeu HTTP 200.
+- Em `GET /api/live/health`, esse endereço respondeu HTTP 503 com `{"status":"unconfigured"}`. A demo funciona separadamente, no navegador, com votos fictícios.
+- Antes desta atualização, a Vercel indicava produção `READY` na branch `main`, commit `fa424cccf0fcd6cf33a30f10327387916c247dcb`; a demo publicada apresentava `+5 votos fictícios`. Esta branch contém a revisão para `+6`.
+- A configuração de URLs e o README desta branch usam o endereço atualizado; isso não altera, por si só, o deployment nem variáveis já existentes na Vercel.
+
+## Verificação local desta alteração — 29/11/2026
+
+- Node 22.23.5, pnpm 10.18.0: lint, tipos e build concluídos sem erro.
+- Vitest sem banco: 251 passaram, 8 pulados; os 8 testes de integração do Live passaram depois em Postgres 16 descartável com Supabase simulado.
+- Smoke: rotas e health do atlas responderam; o health do Live indicou `unconfigured` no ambiente local sem banco.
+- Playwright com Chromium 158 e a configuração para navegador local: 365 passaram em cinco larguras.
+- Playwright do Live: 4 passaram com Postgres 16 descartável e Supabase simulado, incluindo o fluxo completo e o isolamento entre organizações.
+- Os diagramas Mermaid do README tiveram a sintaxe validada. Não foram verificados Supabase real, aparelhos físicos ou leitores de tela.
+
+Os registros a seguir referem-se à verificação de **26/11**, no endereço antigo, e são mantidos como histórico; não devem ser lidos como confirmação atual do deployment de `lupa-rosy.vercel.app`.
+
 ## Resumo
 
-| Parte | Código | Testes | Produção (`lupaa.vercel.app`) |
+| Parte | Código em 26/11 | Testes em 26/11 | Produção histórica em 26/11 (`lupaa.vercel.app`) |
 |---|---|---|---|
 | Atlas de evidências | Completo | Verificado (unitários, páginas reais, E2E, axe) | Funcionando (versão anterior; esta versão **ainda não publicada**) |
 | LUPA Live | Completo | Verificado com Postgres real + **Supabase simulado** | **Não implantado** (banco não provisionado) |

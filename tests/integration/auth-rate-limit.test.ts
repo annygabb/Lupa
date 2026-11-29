@@ -4,7 +4,7 @@ import { POST as loginPOST } from "@/app/api/auth/session/route";
 import { POST as recoverPOST } from "@/app/api/auth/recover/route";
 import { resetLocalLiveStore } from "@/lib/live/db";
 
-const ORIGIN = "https://lupaa.vercel.app";
+const ORIGIN = "https://lupa-rosy.vercel.app";
 const req = (path: string, body: unknown, ip = "198.51.100.20", origin: string | null = ORIGIN) =>
   new NextRequest(ORIGIN + path, {
     method: "POST",

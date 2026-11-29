@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-11-29 — Endereço público e documentação
+
+- Endereço canônico centralizado em `lib/site.ts` e atualizado em metadados, links dos dossiês e referências e fallbacks do Live.
+- `.env.example` documenta `https://lupa-rosy.vercel.app`; variáveis já configuradas na hospedagem continuam exigindo conferência própria.
+- README ampliado com arquitetura, diagramas de dados, rotas, APIs, segurança, testes, instalação e limitações do MVP.
+- Antes da atualização, a página pública foi acessada, o Live respondeu `unconfigured` e a Vercel indicava produção no commit `fa424cc` da `main`.
+- Verificação local: lint, tipos, build e smoke concluídos; 251 testes Vitest sem banco e 8 de integração com Postgres descartável passaram; 365 testes de navegador e 4 do Live com Supabase simulado passaram. Diagramas Mermaid validados.
+- UX: a alteração mantém rótulos, ações, ordem, agrupamento, movimento e apresentação existentes. Os princípios de Hick, Fitts, Jakob, Miller, Von Restorff, Proximidade, Tesler, Zeigarnik, Doherty e Posição Serial foram considerados sem alteração visual; a inspeção desta mudança não comprova revisão integral em dispositivos físicos, foco, contraste ou leitores de tela.
+
 ## 2026-11-28 — Revisão de código
 
 ### Interface e conteúdo

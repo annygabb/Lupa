@@ -7,6 +7,7 @@ import { getCanonicalLiveUrl } from "@/lib/live/qr";
 import type { LiveSnapshot } from "@/lib/live/db";
 import { SCIENTIFIC_OBJECTIVES } from "@/lib/live/content";
 import { liveErrorMessage, type LiveFailureKind } from "@/lib/live/public-snapshot";
+import { SITE_URL } from "@/lib/site";
 
 const PHASE_LABELS: Record<string, { title: string; subtitle: string; badge: string }> = {
   pre: {
@@ -44,7 +45,7 @@ export function LivePresentation({ code }: { code: string }) {
 
   const canonicalUrl = typeof window !== "undefined"
     ? getCanonicalLiveUrl(code, window.location.origin)
-    : `https://lupaa.vercel.app/live/${code}`;
+    : `${SITE_URL}/live/${code}`;
 
   const qrPhase = data?.phase;
   const qrExpiresAt = data?.expiresAt;

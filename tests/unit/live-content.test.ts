@@ -2,6 +2,11 @@ import { describe, expect, it } from "vitest";
 import { liveOptions, liveQuestion } from "@/lib/live/content";
 
 describe("LUPA Live — integridade das perguntas", () => {
+  it("aponta a evidência dos cenários para o domínio público atual", () => {
+    expect(liveQuestion("cenario-2036-nao-e-previsao-sus")?.evidenceUrl)
+      .toBe("https://lupa-rosy.vercel.app/projecoes");
+  });
+
   it("publica seis objetivos e duas questões com gabarito válido", () => {
     expect(liveOptions).toHaveLength(6);
     for (const option of liveOptions) {

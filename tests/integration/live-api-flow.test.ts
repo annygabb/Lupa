@@ -12,7 +12,7 @@ import { GET as healthGET } from "@/app/api/live/health/route";
 import { advanceLivePhase, resetLocalLiveStore, seedLocalDemoEvent } from "@/lib/live/db";
 
 const CODE = "CAFE2026BEEF";
-const ORIGIN = "https://lupaa.vercel.app";
+const ORIGIN = "https://lupa-rosy.vercel.app";
 const ctx = (code = CODE) => ({ params: Promise.resolve({ code }) });
 
 function getSnapshot(cookie?: string, ip = "198.51.100.10", code = CODE) {

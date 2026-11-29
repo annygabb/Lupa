@@ -35,16 +35,16 @@ describe("normalização do código do evento", () => {
 
 describe("origem confiável para escrita", () => {
   const req = (headers: Record<string, string>) =>
-    new NextRequest("https://lupaa.vercel.app/api/live/" + CODE + "/vote", { method: "POST", headers });
+    new NextRequest("https://lupa-rosy.vercel.app/api/live/" + CODE + "/vote", { method: "POST", headers });
   it("recusa requisição SEM Origin (scripts)", () => {
     expect(sameSiteWrite(req({}))).toBe(false);
   });
   it("recusa origem de terceiro e fetch cross-site", () => {
     expect(sameSiteWrite(req({ origin: "https://evil.example" }))).toBe(false);
-    expect(sameSiteWrite(req({ origin: "https://lupaa.vercel.app", "sec-fetch-site": "cross-site" }))).toBe(false);
+    expect(sameSiteWrite(req({ origin: "https://lupa-rosy.vercel.app", "sec-fetch-site": "cross-site" }))).toBe(false);
   });
   it("aceita a própria origem e a origem derivada do Host (ex.: 127.0.0.1 em dev)", () => {
-    expect(sameSiteWrite(req({ origin: "https://lupaa.vercel.app", "sec-fetch-site": "same-origin" }))).toBe(true);
+    expect(sameSiteWrite(req({ origin: "https://lupa-rosy.vercel.app", "sec-fetch-site": "same-origin" }))).toBe(true);
     const local = new NextRequest("http://localhost:3000/api/live", {
       method: "POST", headers: { host: "127.0.0.1:3000", origin: "http://127.0.0.1:3000" },
     });

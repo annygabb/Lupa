@@ -4,6 +4,9 @@
 > responde `503 {"status":"unconfigured"}`. O atlas público funciona sem nenhuma destas etapas.
 > Este roteiro substitui os documentos de 13/11 (agora em `docs/historico/`).
 
+> Conferência em 29/11/2026: o endereço informado é `https://lupa-rosy.vercel.app/`; nele,
+> `GET /api/live/health` respondeu `503 {"status":"unconfigured"}`. A demo `/live/demo` é independente do banco.
+
 ## 0. O que já foi validado fora do Supabase real
 
 Em Postgres 16 descartável, com *stubs* mínimos do Supabase (`tests/support/supabase-stubs.sql`) e um

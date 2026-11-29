@@ -1,4 +1,5 @@
 import { getClaim } from "@/features/interpretation/claims";
+import { SITE_URL } from "@/lib/site";
 
 /**
  * Respostas pré-curadas de alto rigor metodológico.
@@ -121,7 +122,7 @@ export const SCIENTIFIC_OBJECTIVES: Record<string, LiveQuestionDetail> = {
     ],
     correctIndex: 2,
     evidenceId: "M05",
-    evidenceUrl: "https://lupaa.vercel.app/projecoes",
+    evidenceUrl: `${SITE_URL}/projecoes`,
     explanation:
       "O motor de cenários do LUPA utiliza um modelo dinâmico ilustrativo (lupa-flow-v2) com parâmetros ajustáveis (início, desistência, custo). Não constitui parecer de CONITEC nem orçamento da seguridade social.",
     limitation:

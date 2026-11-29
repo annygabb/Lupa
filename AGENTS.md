@@ -1,7 +1,7 @@
 # AGENTS.md — LUPA Saúde
 
 ## Product and boundaries
-Public research MVP (Next.js 16, React 19, TypeScript, Tailwind 4) at https://lupaa.vercel.app. 50 canonical candidate records, five source-checked metrics M01–M05, and hypothetical flow scenarios 2026–2041. **Never** present candidate studies as independently approved. Do not combine effect sizes across studies, invent N/CI/risk denominators, imply tirzepatide causes ICU outcomes, or treat a Conitec evaluation request as SUS incorporation.
+Public research MVP (Next.js 16, React 19, TypeScript, Tailwind 4) at https://lupa-rosy.vercel.app. 50 canonical candidate records, five source-checked metrics M01–M05, and hypothetical flow scenarios 2026–2041. **Never** present candidate studies as independently approved. Do not combine effect sizes across studies, invent N/CI/risk denominators, imply tirzepatide causes ICU outcomes, or treat a Conitec evaluation request as SUS incorporation.
 
 The public atlas has no database (ADR 0001). The LUPA Live uses a dedicated Supabase project (ADR 0003): never apply migrations to a remote project, create new paid infrastructure or touch production data without explicit authorization. New migrations must be tested with `tests/support/prepare-db.mjs` on a disposable database and ship with a rollback in `supabase/rollback/`.
 
@@ -23,7 +23,7 @@ The public atlas has no database (ADR 0001). The LUPA Live uses a dedicated Supa
 
 ## After every change
 Run: \`pnpm run lint\`, \`pnpm run typecheck\`, \`pnpm run test\`, \`pnpm run build\`, \`pnpm run test:e2e\` and, for Live changes, \`node scripts/test-live-stack.mjs\` with a disposable \`LUPA_PG_TEST_URL\`.
-Check the **Vercel lupaa deployment** for current commit (READY, SHA, alias). Never claim browser testing or deployment based only on compilation.
+Check the **Vercel deployment serving lupa-rosy.vercel.app** for current commit (READY, SHA, alias). Never claim browser testing or deployment based only on compilation.
 Record a screenshot pair for desktop/mobile and a regression table with observed defects.
 Use \`scripts/setup-design-stack.ps1\` to install project skills in VS Code; skills installed on a CI runner or in another agent do NOT automatically connect to this ChatGPT session.
 

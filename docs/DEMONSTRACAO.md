@@ -1,12 +1,10 @@
 # Roteiro de demonstração (fluxos verificados)
 
-> Atualizado em 26/11/2026. Cada passo indica **onde** foi verificado. "Publicado" = `https://lupaa.vercel.app`;
-> "local corrigido" = esta versão do código. **A versão corrigida ainda não foi publicada**: até o deploy, o site
-> publicado continua com a versão anterior (incluindo o telão que exibe "Votação Aberta" sem banco).
+> As verificações por passo abaixo são de 26/11/2026, no endereço público histórico `https://lupaa.vercel.app` e no código local da época. Antes desta atualização, em 29/11, o endereço informado era **https://lupa-rosy.vercel.app/**: a página inicial abriu, o Live real respondeu `unconfigured` e a demo publicada exibia `+5 votos fictícios`, enquanto esta branch usa `+6`. A Vercel indicava o commit `fa424cc` na produção. Confirme o deployment atual e ensaie as telas antes de gravar. "Local corrigido" abaixo se refere à versão testada em 26/11, não é prova de deployment atual.
 
 ## Antes da banca (checklist)
 
-1. Publicar esta versão e conferir: `node scripts/smoke.mjs https://lupaa.vercel.app` → todas as linhas `PASS`.
+1. Confirmar a versão desejada no endereço público e conferir: `node scripts/smoke.mjs https://lupa-rosy.vercel.app` → todas as linhas `PASS`.
    A linha `AVISO LUPA Live NÃO está pronto` é esperada enquanto não houver Supabase.
 2. Abrir as URLs do roteiro em abas, com zoom em 100% e notificações desligadas.
 3. Ter o vídeo de contingência (ainda não gravado) e capturas das telas.

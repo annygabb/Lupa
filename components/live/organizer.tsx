@@ -9,6 +9,7 @@ import { generateQrSvg, generateQrDataUri, getCanonicalLiveUrl } from "@/lib/liv
 import type { LiveSnapshot } from "@/lib/live/db";
 import { liveErrorMessage } from "@/lib/live/public-snapshot";
 import { LiveServiceNotice, useLiveServiceStatus } from "@/components/live/service-status";
+import { SITE_URL } from "@/lib/site";
 
 const CREATE_ERRORS: Record<string, string> = {
   FORBIDDEN_ORGANIZATION: "Sua conta não tem papel de organizador nessa organização.",
@@ -62,7 +63,7 @@ export function LiveOrganizer() {
 
   const canonicalUrl = typeof window !== "undefined"
     ? getCanonicalLiveUrl(code, window.location.origin)
-    : `https://lupaa.vercel.app/live/${code}`;
+    : `${SITE_URL}/live/${code}`;
 
   // Membership is fetched from the server; organization never grants itself a role.
   useEffect(() => {

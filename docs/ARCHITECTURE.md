@@ -19,6 +19,7 @@ components/live/           participante, telão, organizador, login, demonstraç
 features/                  domínio puro e testado (evidências, comparação, interpretação, cenários, ingestão)
 lib/live/                  db (Supabase ou memória em dev), security (sessão assinada, origem, HMAC), auth, QR
 lib/log.ts                 log estruturado sem dados pessoais
+lib/site.ts                endereço público canônico de metadados e links
 lib/zod.ts                 Zod com JIT desligado (compatível com a CSP)
 supabase/migrations/       6 migrações em ordem; supabase/rollback/ com reversão da última
 tests/unit · tests/integration · tests/e2e · tests/e2e-live · tests/support (simulador e stubs de teste)
