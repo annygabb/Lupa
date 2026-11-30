@@ -1,0 +1,13 @@
+import { readFileSync, writeFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+const root = dirname(fileURLToPath(import.meta.url));
+const parts = Array.from({length:13}, (_,i) => readFileSync(join(root,'chunks','part-'+String(i).padStart(2,'0')+'.bin')));
+const video = Buffer.concat(parts);
+const sha256 = createHash('sha256').update(video).digest('hex');
+const expected = '4d8a4a8599b60e48cfbdbd17bb00bb9f1e3e94e19a8f739e3c901f01de5f7785';
+if(video.length!==6373110 || sha256!==expected)throw new Error('Integrity error: '+video.length+' '+sha256);
+const target = join(root,'apresentacao-lupa-web.mp4');
+writeFileSync(target,video);
+console.log('Assembled '+target+': '+video.length+' bytes, SHA256 '+sha256);

@@ -1,0 +1,34 @@
+name: Assemble standalone LupaVideo MP4
+on:
+  push:
+    branches:
+      - feat/lupavideo-standalone
+    paths:
+      - 'lupavideo/chunks/**'
+      - '.github/workflows/assemble-lupavideo.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  assemble:
+    if: github.repository == 'annygabb/Lupa'
+    runs-on: ubuntu-latest
+    timeout-minutes: 7
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: true
+      - name: Verify and assemble MP4
+        run: node lupavideo/assemble.mjs
+      - name: Commit MP4 to feature branch
+        if: github.ref == 'refs/heads/feat/lupavideo-standalone'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add lupavideo/apresentacao-lupa-web.mp4
+          if ! git diff --cached --quiet; then
+            git commit -m "build(video): assemble verified standalone MP4"
+            git push origin HEAD:feat/lupavideo-standalone
+          fi
