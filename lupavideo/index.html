@@ -10,8 +10,8 @@
   <meta property="og:title" content="LUPA Saúde — Apresentação">
   <meta property="og:description" content="Conheça o LUPA Saúde em 2 minutos e 58 segundos.">
   <meta property="og:type" content="video.other">
-  <meta property="og:image" content="/capa.jpg">
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <meta property="og:image" content="./capa.jpg">
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
   <style>
   :root {color-scheme:light;--ink:#071a33;--blue:#153a63;--mid:#4a729b;--paper:#f7f9fc;--line:#cddce9;--soft:#dfeaf5;--font:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
   *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font);-webkit-font-smoothing:antialiased}
@@ -42,7 +42,7 @@
 </head>
 <body>
 <header><div class="wrap">
-  <a class="brand" href="/" aria-label="LUPA Saúde, início do vídeo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 6 6"/></svg>LUPA <small>SAÚDE</small></a>
+  <a class="brand" href="./" aria-label="LUPA Saúde, início do vídeo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 6 6"/></svg>LUPA <small>SAÚDE</small></a>
   <a class="return" href="https://lupa-rosy.vercel.app/" target="_blank" rel="noopener noreferrer">Conhecer o projeto ↗</a>
 </div></header>
 <main><div class="wrap">
@@ -52,11 +52,11 @@
   <section class="stage" aria-label="Vídeo de apresentação do LUPA">
     <div class="topline"><span>Assista à apresentação</span><strong>02:58 · Português</strong></div>
     <div class="player">
-      <video id="video" controls playsinline preload="metadata" poster="/capa.jpg" aria-label="Vídeo de apresentação do LUPA Saúde, com duração de dois minutos e cinquenta e oito segundos">Seu navegador não suporta vídeo HTML5.</video>
+      <video id="video" controls autoplay muted playsinline preload="metadata" poster="./capa.jpg" aria-label="Vídeo de apresentação do LUPA Saúde, com duração de dois minutos e cinquenta e oito segundos">Seu navegador não suporta vídeo HTML5.</video>
       <div id="loading" class="loading" role="status" aria-live="polite">Carregando apresentação… 0%</div>
       <div id="missing" class="missing" role="alert"><p><strong>Não foi possível carregar o vídeo.</strong>Verifique sua conexão e recarregue a página.</p></div>
     </div>
-    <div class="below"><div class="pills"><span class="pill">Sem login</span><span class="pill">HTML5</span><span class="pill">Responsivo</span><span class="pill">HTTPS via Vercel</span></div>
+    <div class="below"><div class="pills"><span class="pill">Sem login</span><span class="pill">HTML5</span><span class="pill">Responsivo</span><span class="pill">Player em HTTPS</span></div>
       <div class="actions"><button class="action secondary" id="copy" type="button">Copiar link</button><button class="action" id="download" type="button" disabled>Baixar vídeo</button></div>
     </div>
   </section>
@@ -70,8 +70,8 @@ const loading=document.getElementById('loading');
 const download=document.getElementById('download');
 let objectUrl=null;
 player.addEventListener('error',()=>{loading.hidden=true;missing.classList.add('active')});
-const directVideo="/apresentacao-lupa-web.mp4";
-const files=Array.from({length:13},(_,i)=>`/chunks/part-${String(i).padStart(2,'0')}.bin`);
+const directVideo="./apresentacao-lupa-web.mp4";
+const files=Array.from({length:13},(_,i)=>`./chunks/part-${String(i).padStart(2,'0')}.bin`);
 async function loadVideo(){
   // Quando disponível, prefere MP4 estático: permite streaming/seek direto pela CDN.
   try{
