@@ -1,0 +1,57 @@
+name: LupaVideo — publicação da página do vídeo
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "lupavideo/**"
+      - ".github/workflows/lupavideo-pages.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: lupavideo-github-pages
+  cancel-in-progress: false
+
+jobs:
+  publish-video:
+    name: Publicar somente LupaVideo
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}lupavideo/
+    steps:
+      - name: Baixar arquivos do repositório
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Preparar página estática isolada
+        run: |
+          set -euo pipefail
+          mkdir -p _site/lupavideo
+          cp lupavideo/index.html lupavideo/favicon.svg lupavideo/capa.jpg lupavideo/apresentacao-lupa-web.mp4 _site/lupavideo/
+          cp -R lupavideo/chunks _site/lupavideo/chunks
+          touch _site/.nojekyll
+          test -s _site/lupavideo/index.html
+          test -s _site/lupavideo/apresentacao-lupa-web.mp4
+          test "$(stat -c%s _site/lupavideo/apresentacao-lupa-web.mp4)" -eq 6373110
+          printf '%s\n' 'Publicação restrita ao diretório /lupavideo/.'
+
+      - name: Habilitar e configurar GitHub Pages
+        uses: actions/configure-pages@v5
+        with:
+          enablement: true
+
+      - name: Enviar site para GitHub Pages
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: _site
+
+      - name: Publicar página HTTPS
+        id: deployment
+        uses: actions/deploy-pages@v4
