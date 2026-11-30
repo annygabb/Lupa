@@ -52,12 +52,12 @@
   <section class="stage" aria-label="Vídeo de apresentação do LUPA">
     <div class="topline"><span>Assista à apresentação</span><strong>02:58 · Português</strong></div>
     <div class="player">
-      <video id="video" controls autoplay muted playsinline preload="metadata" poster="./capa.jpg" aria-label="Vídeo de apresentação do LUPA Saúde, com duração de dois minutos e cinquenta e oito segundos">Seu navegador não suporta vídeo HTML5.</video>
+      <video id="video" controls autoplay muted playsinline controlslist="nodownload" preload="metadata" poster="./capa.jpg" aria-label="Vídeo de apresentação do LUPA Saúde, com duração de dois minutos e cinquenta e oito segundos">Seu navegador não suporta vídeo HTML5.</video>
       <div id="loading" class="loading" role="status" aria-live="polite">Carregando apresentação… 0%</div>
       <div id="missing" class="missing" role="alert"><p><strong>Não foi possível carregar o vídeo.</strong>Verifique sua conexão e recarregue a página.</p></div>
     </div>
     <div class="below"><div class="pills"><span class="pill">Sem login</span><span class="pill">HTML5</span><span class="pill">Responsivo</span><span class="pill">Player em HTTPS</span></div>
-      <div class="actions"><button class="action secondary" id="copy" type="button">Copiar link</button><button class="action" id="download" type="button" disabled>Baixar vídeo</button></div>
+      <div class="actions"><button class="action secondary" id="copy" type="button">Copiar link</button><span class="pill" aria-label="Som inicialmente desligado">O vídeo inicia sem som · ative no player</span></div>
     </div>
   </section>
   <div class="details"><article><h2>Por que o LUPA existe</h2><p>Para aproximar quem pesquisa, quem aprende e quem precisa interpretar informação científica com responsabilidade.</p></article><article><h2>Independente do site principal</h2><p>Esta página de apresentação funciona como uma publicação própria e não usa o banco de dados, o login ou o deploy principal do LUPA.</p></article></div>
@@ -67,7 +67,6 @@
 const player=document.getElementById('video');
 const missing=document.getElementById('missing');
 const loading=document.getElementById('loading');
-const download=document.getElementById('download');
 let objectUrl=null;
 player.addEventListener('error',()=>{loading.hidden=true;missing.classList.add('active')});
 const directVideo="./apresentacao-lupa-web.mp4";
@@ -79,7 +78,6 @@ async function loadVideo(){
     if(head.ok && head.headers.get('content-type')?.includes('video/mp4')){
       player.src=directVideo;
       player.load();
-      download.disabled=false;
       loading.hidden=true;
       return;
     }
@@ -113,11 +111,6 @@ async function loadVideo(){
 }
 loadVideo();
 window.addEventListener('pagehide',()=>{if(objectUrl)URL.revokeObjectURL(objectUrl)});
-download.addEventListener('click',()=>{
-  if(!objectUrl && !player.src)return;
-  const a=document.createElement('a');a.href=objectUrl||directVideo;
-  a.download='apresentacao-lupa.mp4';document.body.appendChild(a);a.click();a.remove();
-});
 const copy=document.getElementById('copy');
 copy.addEventListener('click',async()=>{
   try{await navigator.clipboard.writeText(location.href);copy.textContent='Link copiado!';setTimeout(()=>copy.textContent='Copiar link',2200)}
